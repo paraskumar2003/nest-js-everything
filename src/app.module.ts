@@ -16,6 +16,7 @@ import { S3Controller } from './s3/s3.controller';
 import { getMongoConfig } from './config/mongoose.config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { RewardsModule } from './modules/rewards/rewards.module';
+import { ProductModule } from './modules/product/product.module';
 
 @Module({
     imports: [
@@ -83,7 +84,8 @@ import { RewardsModule } from './modules/rewards/rewards.module';
         IdempotencyModule,
         RedisModule,
         S3Module,
-        RewardsModule
+        RewardsModule,
+        ProductModule
     ],
     providers: [TransformInterceptor, AllExceptionsFilter, LoggingInterceptor],
     controllers: [S3Controller],

@@ -10,8 +10,9 @@ export class S3Service {
     constructor() {
         const accessKeyId = process.env.AWS_ACCESS_KEY_ID;
         const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY;
+        const useS3 = process.env.USE_S3;
 
-        if (!accessKeyId || !secretAccessKey) {
+        if (useS3 == 'true' && (!accessKeyId || !secretAccessKey)) {
             throw new Error(
                 'Missing AWS credentials. Please set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY in .env',
             );
